@@ -59,7 +59,7 @@ h2, h3 {
 
 BASE_DIR = Path(__file__).parent
 
-DATA_PATH = BASE_DIR / "data" / "employee_attrition.csv"
+DATA_PATH = BASE_DIR / "employee_attrition.csv"
 
 dataset = pd.read_csv(DATA_PATH)
 

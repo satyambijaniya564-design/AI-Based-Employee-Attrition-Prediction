@@ -257,9 +257,50 @@ best_model = trained_models[best_model_name]
 joblib.dump(best_model, "best_attrition_model.pkl")
 
 print("Best Model:", best_model_name)
+
 print("Model Saved Successfully!")
 
-# PART 9: TEST SAVED MODEL
+# ==========================================
+# PART 9: FEATURE IMPORTANCE ANALYSIS
+# ==========================================
+
+# Get feature names after preprocessing
+feature_names = best_model.named_steps["preprocessing"].get_feature_names_out()
+
+# Get trained classifier
+final_model = best_model.named_steps["model"]
+
+# Calculate feature importance
+if hasattr(final_model, "feature_importances_"):
+    importance_values = final_model.feature_importances_
+
+elif hasattr(final_model, "coef_"):
+    importance_values = abs(final_model.coef_[0])
+
+# Create feature importance DataFrame
+feature_importance = pd.DataFrame({
+    "Feature": feature_names,
+    "Importance": importance_values
+})
+
+# Sort features by importance
+feature_importance = feature_importance.sort_values(
+    by="Importance",
+    ascending=False
+)
+
+# Display top 15 features
+print("\nTop 15 Important Features:")
+print(feature_importance.head(15))
+
+# Save feature importance
+feature_importance.to_csv(
+    "feature_importance.csv",
+    index=False
+)
+print("Model Saved Successfully!")
+
+# PART 10: TEST SAVED MODEL
 
 import joblib
 

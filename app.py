@@ -59,7 +59,7 @@ h2, h3 {
 
 BASE_DIR = Path(__file__).parent
 
-DATA_PATH = BASE_DIR / "employee_attrition.csv"
+DATA_PATH = BASE_DIR / "data" / "employee_attrition.csv"
 
 dataset = pd.read_csv(DATA_PATH)
 
@@ -495,3 +495,36 @@ if submit_button:
         "This bar represents the model's estimated "
         "probability that the employee will leave."
     )
+
+
+# ==========================================
+# FEATURE IMPORTANCE ANALYSIS
+# ==========================================
+
+st.markdown("---")
+st.header("Feature Importance Analysis")
+
+# Load feature importance data
+feature_importance = pd.read_csv("feature_importance.csv")
+
+# Select top 15 features
+top_features = feature_importance.head(15)
+
+# Create bar chart
+fig = px.bar(
+    top_features.sort_values("Importance"),
+    x="Importance",
+    y="Feature",
+    orientation="h",
+    title="Top 15 Important Features",
+    color="Importance",
+    color_continuous_scale="Blues"
+)
+
+fig.update_layout(
+    yaxis_title="Features",
+    xaxis_title="Importance",
+    height=600
+)
+
+st.plotly_chart(fig, width="stretch")
